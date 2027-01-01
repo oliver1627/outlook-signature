@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0" xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0" xsi:type="MailApp">
+  <Id>7f1c2b9e-4a53-4d8e-9c61-2e5b8a0d3f47</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Contoso</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Company Signature"/>
+  <Description DefaultValue="Adds the company signature to new mail."/>
+  <IconUrl DefaultValue="https://oliver1627.github.io/outlook-signature/assets/icon-64.png"/>
+  <HighResolutionIconUrl DefaultValue="https://oliver1627.github.io/outlook-signature/assets/icon-128.png"/>
+  <SupportUrl DefaultValue="https://oliver1627.github.io/outlook-signature/commands.html"/>
+  <Hosts><Host Name="Mailbox"/></Hosts>
+  <Requirements><Sets><Set Name="Mailbox" MinVersion="1.1"/></Sets></Requirements>
+  <FormSettings><Form xsi:type="ItemRead"><DesktopSettings>
+    <SourceLocation DefaultValue="https://oliver1627.github.io/outlook-signature/commands.html"/><RequestedHeight>250</RequestedHeight>
+  </DesktopSettings></Form></FormSettings>
+  <Permissions>ReadWriteItem</Permissions>
+  <Rule xsi:type="RuleCollection" Mode="Or"><Rule xsi:type="ItemIs" ItemType="Message" FormType="Read"/></Rule>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides/1.1" xsi:type="VersionOverridesV1_1">
+      <Requirements><bt:Sets DefaultMinVersion="1.10"><bt:Set Name="Mailbox"/></bt:Sets></Requirements>
+      <Hosts><Host xsi:type="MailHost">
+        <Runtimes><Runtime resid="Web"><Override type="javascript" resid="Js"/></Runtime></Runtimes>
+        <DesktopFormFactor>
+          <ExtensionPoint xsi:type="LaunchEvent">
+            <LaunchEvents><LaunchEvent Type="OnNewMessageCompose" FunctionName="onCompose"/></LaunchEvents>
+            <SourceLocation resid="Web"/>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host></Hosts>
+      <Resources><bt:Urls>
+        <bt:Url id="Web" DefaultValue="https://oliver1627.github.io/outlook-signature/commands.html"/>
+        <bt:Url id="Js" DefaultValue="https://oliver1627.github.io/outlook-signature/launchevent.js"/>
+      </bt:Urls></Resources>
+    </VersionOverrides>
+  </VersionOverrides>
+</OfficeApp>
